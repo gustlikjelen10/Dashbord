@@ -152,6 +152,7 @@ td{font-size:12px;padding:4px 0}td:nth-child(n+2){font-size:11px}.up,.dn{font-si
 .wm-off:hover{color:var(--y)}
 
 .al.w1{border-color:var(--y);color:var(--y)}.al.w2{border-color:#ff8a30;color:#ff8a30}.al.w3{border-color:var(--r);color:var(--r)}.al.ok{border-color:#1f5a3a;color:var(--g)}.al{padding:5px 8px;font-size:12px;margin-top:5px}
+.hbr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.hbr .nm{font-size:13px}.hbr .nm small{display:block;color:var(--mu);font:10px var(--mono)}.hbr .dn{font:700 20px var(--mono);color:var(--g);text-align:right;line-height:1}.hbr .dn small{display:block;color:var(--mu);font:10px var(--mono);margin-top:2px}.hbr.sl .dn{color:var(--r)}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -185,6 +186,7 @@ td{font-size:12px;padding:4px 0}td:nth-child(n+2){font-size:11px}.up,.dn{font-si
 <section class="p w2"><header><h2>Samoloty nad Piotrkowem</h2><em class="pill" id="plc">…</em></header><div class="b"><div class="pl2"><div id="map"></div><div id="pl">Ładuję…</div></div></div></section>
 <section class="p w2"><header><h2>YouTube · nowości</h2></header><div class="b"><div class="yt" id="yt">Ładuję…</div></div></section>
 <section class="p jr"><header><h2>Koszulka</h2><a class="pill" style="text-decoration:none" href="https://koszulki-kolekcja.vercel.app/" target="_blank" rel="noopener">KATALOG →</a></header><div class="b"><div id="js">Ładuję…</div></div></section>
+<section class="p"><header><h2>Nawyki</h2><a class="pill" style="text-decoration:none" href="https://nawyk.vercel.app" target="_blank" rel="noopener">OTWÓRZ →</a></header><div class="b"><div id="hb">Ładuję…</div></div></section>
 </div>
 </div>
 </div>
@@ -549,6 +551,14 @@ const PPL=[["Paul Walker", "aktor", "1973-09-12", "2013-11-30"], ["John Lennon",
     renderList(fallback(),'');
   }
 })();
+function nawyki(){fetch('/api/nawyki').then(r=>r.json()).then(j=>{const b=$('hb');b.textContent='';
+  if(!j.ok){b.textContent='Brak danych z aplikacji Nawyki'+(j.err?' ('+j.err+')':'')+'.';return}
+  if(!j.cats.length){b.textContent='Brak kategorii w aplikacji.';return}
+  j.cats.forEach(c=>{const r=el('div','hbr'+(c.ts?' sl':'')),l=el('div','nm',c.e+' '+c.n);
+    l.append(el('small','','rekord '+c.best+' · dziś: '+c.ts+' potknięć, '+c.tr+' oparć'));
+    const d=el('div','dn',String(c.free));d.append(el('small','',c.free===1?'dzień bez':'dni bez'));r.append(l,d);b.append(r)});
+  b.append(el('p','sm','Oparte pokusy razem: '+j.totalR))}).catch(()=>{$('hb').textContent='Brak połączenia z aplikacją Nawyki.'})}
+nawyki();setInterval(nawyki,60000);
 const CC={pilka:'#2ecc71',kraj:'#4d7cff',kultura:'#ffc933',okazje:'#ff5a4d'};
 let items=[],seen=0,off=new Set(),failed=[];
 try{seen=+localStorage.getItem('seen')||0;off=new Set(JSON.parse(localStorage.getItem('off')||'[]'))}catch(e){}

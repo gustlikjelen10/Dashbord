@@ -7,6 +7,7 @@ const H = {
   koszulka: require('../lib/koszulka.js'),
   live: require('../lib/live.js'),
   market: require('../lib/market.js'),
+  nawyki: require('../lib/nawyki.js'),
   planes: require('../lib/planes.js'),
   radio: require('../lib/radio.js'),
   rss: require('../lib/rss.js'),

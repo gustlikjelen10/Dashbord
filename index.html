@@ -153,6 +153,7 @@ td{font-size:12px;padding:4px 0}td:nth-child(n+2){font-size:11px}.up,.dn{font-si
 
 .al.w1{border-color:var(--y);color:var(--y)}.al.w2{border-color:#ff8a30;color:#ff8a30}.al.w3{border-color:var(--r);color:var(--r)}.al.ok{border-color:#1f5a3a;color:var(--g)}.al{padding:5px 8px;font-size:12px;margin-top:5px}
 .hbr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.hbr .nm{font-size:13px}.hbr .nm small{display:block;color:var(--mu);font:10px var(--mono)}.hbr .dn{font:700 20px var(--mono);color:var(--g);text-align:right;line-height:1}.hbr .dn small{display:block;color:var(--mu);font:10px var(--mono);margin-top:2px}.hbr.sl .dn{color:var(--r)}
+.kc{font:700 26px var(--mono);color:var(--y);line-height:1.1}.kc small{font-size:12px;color:var(--mu)}.bar{height:8px;background:#161d25;border:1px solid var(--bd);margin:6px 0}.bar i{display:block;height:100%;background:var(--g)}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -180,13 +181,12 @@ td{font-size:12px;padding:4px 0}td:nth-child(n+2){font-size:11px}.up,.dn{font-si
 <section class="p"><header><h2>PKP · Piotrków</h2><em class="pill" id="pkp">…</em></header><div class="b"><div id="pk">Ładuję…</div></div></section>
 <section class="p mt"><header><h2>Mecze</h2><a class="pill" style="text-decoration:none" href="https://www.flashscore.pl/" target="_blank" rel="noopener">FLASHSCORE →</a></header><div class="b"><div id="td2">Ładuję…</div></div></section>
 <section class="p"><header><h2>Waluty i akcje</h2><em class="pill" id="mt"></em></header><div class="b" id="mk">Ładuję…</div></section>
-<section class="p ap"><header><h2>Moje apki</h2><div class="tabs"><a class="pill" style="text-decoration:none" href="https://silownia-v1.vercel.app" target="_blank" rel="noopener">SIŁ. →</a><a class="pill" style="text-decoration:none" href="https://piwko-eight.vercel.app" target="_blank" rel="noopener">PIWKO →</a></div></header><div class="b"><h3 style="margin-top:0">Siłownia</h3><div id="gy">Ładuję…</div><h3>Piwko · ranking</h3><div id="bw">Ładuję…</div></div></section>
+<section class="p ap"><header><h2>Moje apki</h2><div class="tabs"><a class="pill" style="text-decoration:none" href="https://silownia-v1.vercel.app" target="_blank" rel="noopener">JEDZENIE →</a><a class="pill" style="text-decoration:none" href="https://nawyk.vercel.app" target="_blank" rel="noopener">NAWYKI →</a><a class="pill" style="text-decoration:none" href="https://piwko-eight.vercel.app" target="_blank" rel="noopener">PIWKO →</a></div></header><div class="b"><h3 style="margin-top:0">Kalorie dziś</h3><div id="gy">Ładuję…</div><h3>Nawyki</h3><div id="hb">Ładuję…</div><h3>Piwko · ranking</h3><div id="bw">Ładuję…</div></div></section>
 </div>
 <div class="row">
 <section class="p w2"><header><h2>Samoloty nad Piotrkowem</h2><em class="pill" id="plc">…</em></header><div class="b"><div class="pl2"><div id="map"></div><div id="pl">Ładuję…</div></div></div></section>
 <section class="p w2"><header><h2>YouTube · nowości</h2></header><div class="b"><div class="yt" id="yt">Ładuję…</div></div></section>
 <section class="p jr"><header><h2>Koszulka</h2><a class="pill" style="text-decoration:none" href="https://koszulki-kolekcja.vercel.app/" target="_blank" rel="noopener">KATALOG →</a></header><div class="b"><div id="js">Ładuję…</div></div></section>
-<section class="p"><header><h2>Nawyki</h2><a class="pill" style="text-decoration:none" href="https://nawyk.vercel.app" target="_blank" rel="noopener">OTWÓRZ →</a></header><div class="b"><div id="hb">Ładuję…</div></div></section>
 </div>
 </div>
 </div>
@@ -335,15 +335,20 @@ async function pk(){let j;try{j=await (await fetch('/api/trains')).json()}catch(
   if(!j.live){try{const d=await klDirect();if(d.length)j={live:true,dep:d}}catch(e){j.err=(j.err||'')+' / przeglądarka: '+e.message}}
   pkRender(j)}
 pk();setInterval(pk,60000);
-fetch('/api/apps').then(r=>r.json()).then(j=>{const g=j.gym,b=$('gy');b.textContent='';
-  if(g.err){b.append(el('p','sm',g.err=='401'?'Aplikacja wymaga PIN-u: dodaj zmienną GYM_PIN w Vercelu.':'Brak danych z aplikacji.'))}
-  else{const d=el('div');d.append(el('span','sm','Następny trening'));b.append(d,el('div','big',g.next));
-    b.append(el('p','sm',(g.last?'Ostatni: '+g.last.d.split('-').reverse().join('.')+' ('+g.last.p+') · ':'')+'tydzień: '+g.week+' · miesiąc: '+g.month+' · razem: '+g.total))}
+function appsLoad(){fetch('/api/apps').then(r=>r.json()).then(j=>{const f=j.food,b=$('gy');b.textContent='';
+  if(!f||f.err){b.append(el('p','sm',f&&f.err=='401'?'Aplikacja wymaga PIN-u: dodaj zmienną GYM_PIN w Vercelu.':'Brak danych z aplikacji.'))}
+  else{const t=f.t,over=t&&f.k>t.kcal;
+    const big=el('div','kc',String(f.k));big.append(el('small','',t?' / '+t.kcal+' kcal':' kcal'));b.append(big);
+    if(t){const bar=el('div','bar'),i=el('i');i.style.width=Math.min(100,Math.round(f.k/t.kcal*100))+'%';if(over)i.style.background='var(--r)';bar.append(i);b.append(bar);
+      b.append(el('p','sm',(over?'ponad cel o '+(f.k-t.kcal)+' kcal':'zostało '+(t.kcal-f.k)+' kcal')+' · B '+f.p+'/'+t.p+' W '+f.c+'/'+t.c+' T '+f.f+'/'+t.f+' g'))}
+    else b.append(el('p','sm','B '+f.p+' W '+f.c+' T '+f.f+' g'));
+    if(!f.n)b.append(el('p','sm','Dziś jeszcze nic nie wpisano.'))}
   const w=$('bw');w.textContent='';
   if(!j.beer.length){w.textContent='Brak danych.';return}
   const t=el('table');j.beer.forEach(u=>{const r=el('tr');[u.n,u.c+' ogółem',u.w+' / '+u.m].forEach((v,i)=>{const c=el('td','',v);if(i==0)c.style.textAlign='left';r.append(c)});t.append(r)});
   w.append(t,el('p','sm','Kolumna 3: tydzień / miesiąc.'));
-}).catch(()=>{$('gy').textContent='Niedostępne';$('bw').textContent='Niedostępne'});
+}).catch(()=>{$('gy').textContent='Niedostępne';$('bw').textContent='Niedostępne'})}
+appsLoad();setInterval(appsLoad,120000);
 fetch('/api/youtube').then(r=>r.json()).then(j=>{const b=$('yt');b.textContent='';
   j.items.slice(0,24).forEach(i=>{const a=el('a');a.href=i.l;a.target='_blank';a.rel='noopener';
     if(i.i){const m=el('img');m.src=i.i;m.loading='lazy';m.alt='';a.append(m)}

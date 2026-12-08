@@ -155,6 +155,7 @@ td{font-size:12px;padding:4px 0}td:nth-child(n+2){font-size:11px}.up,.dn{font-si
 .hbr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.hbr .nm{font-size:13px}.hbr .nm small{display:block;color:var(--mu);font:10px var(--mono)}.hbr .dn{font:700 20px var(--mono);color:var(--g);text-align:right;line-height:1}.hbr .dn small{display:block;color:var(--mu);font:10px var(--mono);margin-top:2px}.hbr.sl .dn{color:var(--r)}
 .kc{font:700 26px var(--mono);color:var(--y);line-height:1.1}.kc small{font-size:12px;color:var(--mu)}.bar{height:8px;background:#161d25;border:1px solid var(--bd);margin:6px 0}.bar i{display:block;height:100%;background:var(--g)}
 .mgr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--bd)}.mgr .nm{font-size:13px;min-width:0}.mgr .nm small{display:block;color:var(--mu);font:10px var(--mono)}.mgr .dn{font:700 13px var(--mono);color:var(--g);white-space:nowrap}.mgr.now .dn{color:var(--r)}.mgr.soon .dn{color:var(--y)}
+.lcb{display:flex;gap:8px;align-items:flex-start}.lcb img{width:46px;height:66px;object-fit:cover;border:1px solid var(--bd);flex:none}.lcb a,.lcb b{font-size:13px;color:var(--tx);text-decoration:none;font-weight:700}.lcb a:hover{color:var(--y)}.lcb small{display:block}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -176,6 +177,7 @@ td{font-size:12px;padding:4px 0}td:nth-child(n+2){font-size:11px}.up,.dn{font-si
 <section class="p"><header><h2>Bieg dnia</h2></header><div class="b"><div class="sun" id="sun"></div><div id="aq"></div><div id="al"></div></div></section>
 <section class="p"><header><h2>Kalendarz</h2></header><div class="b"><div id="cal">Ładuję…</div></div></section>
 <section class="p"><header><h2>Dziś w historii</h2></header><div class="b hs"><div id="hs">Ładuję…</div></div></section>
+<section class="p"><header><h2>Magazyn</h2><a class="pill" style="text-decoration:none" href="https://magazyn-gilt.vercel.app" target="_blank" rel="noopener">OTWÓRZ →</a></header><div class="b"><div id="mg">Ładuję…</div></div></section>
 </div>
 <div class="row">
 <section class="p bus"><header><h2>Autobus</h2><em class="pill" id="bsn">KOSTROMSKA – BELZACKA</em></header><div class="b"><div id="bs">Ładuję…</div><div class="sm" id="bsu"></div><a class="sm" style="color:var(--y)" href="https://piotrkow.kiedyprzyjedzie.pl/#/stops/899484:952553/departures" target="_blank" rel="noopener">kiedyprzyjedzie.pl →</a> <a class="sm" style="color:var(--y)" href="https://mzk.piotrkow.pl/rozklad/main.htm" target="_blank" rel="noopener">Rozkład MZK →</a></div></section>
@@ -183,12 +185,12 @@ td{font-size:12px;padding:4px 0}td:nth-child(n+2){font-size:11px}.up,.dn{font-si
 <section class="p mt"><header><h2>Mecze</h2><a class="pill" style="text-decoration:none" href="https://www.flashscore.pl/" target="_blank" rel="noopener">FLASHSCORE →</a></header><div class="b"><div id="td2">Ładuję…</div></div></section>
 <section class="p"><header><h2>Waluty i akcje</h2><em class="pill" id="mt"></em></header><div class="b" id="mk">Ładuję…</div></section>
 <section class="p ap"><header><h2>Moje apki</h2><div class="tabs"><a class="pill" style="text-decoration:none" href="https://nawyk.vercel.app" target="_blank" rel="noopener">NAWYKI →</a><a class="pill" style="text-decoration:none" href="https://piwko-eight.vercel.app" target="_blank" rel="noopener">PIWKO →</a></div></header><div class="b"><h3 style="margin-top:0">Nawyki</h3><div id="hb">Ładuję…</div><h3>Piwko · ranking</h3><div id="bw">Ładuję…</div></div></section>
+<section class="p"><header><h2>Lubimy czytać</h2><a class="pill" id="lcl" style="text-decoration:none" href="https://lubimyczytac.pl/" target="_blank" rel="noopener">BIBLIOTECZKA →</a></header><div class="b"><div id="lc">Ładuję…</div></div></section>
 </div>
 <div class="row">
 <section class="p w2"><header><h2>Samoloty nad Piotrkowem</h2><em class="pill" id="plc">…</em></header><div class="b"><div class="pl2"><div id="map"></div><div id="pl">Ładuję…</div></div></div></section>
 <section class="p w2"><header><h2>YouTube · nowości</h2></header><div class="b"><div class="yt" id="yt">Ładuję…</div></div></section>
 <section class="p jr"><header><h2>Koszulka</h2><a class="pill" style="text-decoration:none" href="https://koszulki-kolekcja.vercel.app/" target="_blank" rel="noopener">KATALOG →</a></header><div class="b"><div id="js">Ładuję…</div></div></section>
-<section class="p"><header><h2>Magazyn</h2><a class="pill" style="text-decoration:none" href="https://magazyn-gilt.vercel.app" target="_blank" rel="noopener">OTWÓRZ →</a></header><div class="b"><div id="mg">Ładuję…</div></div></section>
 <section class="p ap"><header><h2>Siłownia + Jedzenie</h2><a class="pill" style="text-decoration:none" href="https://silownia-v1.vercel.app" target="_blank" rel="noopener">OTWÓRZ →</a></header><div class="b"><h3 style="margin-top:0">Siłownia</h3><div id="gm">Ładuję…</div><h3>Kalorie dziś</h3><div id="gy">Ładuję…</div></div></section>
 </div>
 </div>
@@ -573,12 +575,32 @@ function nawyki(){fetch('/api/nawyki').then(r=>r.json()).then(j=>{const b=$('hb'
 nawyki();setInterval(nawyki,60000);
 function magazyn(){fetch('/api/magazyn').then(r=>r.json()).then(j=>{const b=$('mg');b.textContent='';
   if(!j.ok){b.textContent='Brak danych z Magazynu'+(j.err?' ('+j.err+')':'')+'.';return}
-  if(!j.items.length){b.textContent='Brak prognoz — dopisz zużycie w aplikacji.';return}
+  b.append(el('div','tm','Do kupienia'));
+  if(!j.items.length)b.append(el('p','sm','Nic pilnego — brak prognoz lub wszystko w zapasie.'));
   j.items.forEach(x=>{const r=el('div','mgr'+(x.d<=0?' now':x.d<=7?' soon':'')),l=el('div','nm',x.n);
     l.append(el('small','','zostało '+x.s+(x.u?' '+x.u:'')+(x.min?' · min '+x.min:'')));
     r.append(l,el('div','dn',x.d<=0?'kup teraz':'za '+x.d+' dni'));b.append(r)});
-  b.append(el('p','sm','Pozycji w magazynie: '+j.total+(j.month>0?' · wydatki ok. '+Math.round(j.month)+' zł/mies.':'')))}).catch(()=>{$('mg').textContent='Brak połączenia z Magazynem.'})}
+  b.append(el('div','tm','Zapasy'));
+  if(!(j.stock||[]).length)b.append(el('p','sm','Brak zapisanych zakupów.'));
+  let cat=null;(j.stock||[]).forEach(x=>{if(x.c!==cat){cat=x.c;if(cat)b.append(el('div','sm',cat))}
+    const r=el('div','mgr'+(x.s<=0?' now':x.low?' soon':'')),l=el('div','nm',x.n);r.append(l,el('div','dn',x.s+(x.u?' '+x.u:'')));b.append(r)});
+  b.append(el('p','sm','Pozycji: '+j.total+(j.month>0?' · wydatki ok. '+Math.round(j.month)+' zł/mies.':'')))}).catch(()=>{$('mg').textContent='Brak połączenia z Magazynem.'})}
 magazyn();setInterval(magazyn,120000);
+function lcLoad(){fetch('/api/lubimyczytac').then(r=>r.json()).then(j=>{const b=$('lc');b.textContent='';
+  if(!j.ok){b.append(el('p','sm','Brak danych z Lubimy czytać'+(j.err?' ('+j.err+')':'')+'.'));return}
+  if(j.url)$('lcl').href=j.url;
+  const big=el('div','kc',String(j.read!=null?j.read:'?'));big.append(el('small','',' przeczytanych'));b.append(big);
+  const bits=[];if(j.lib!=null&&j.lib!==j.read)bits.push('w biblioteczce: '+j.lib);if(j.now)bits.push('teraz czytam: '+j.now);if(j.want)bits.push('chcę przeczytać: '+j.want);if(j.avg!=null)bits.push('średnio w roku: '+j.avg);
+  if(bits.length)b.append(el('p','sm',bits.join(' · ')));
+  b.append(el('div','tm','Ostatnia książka'));
+  if(j.last){const row=el('div','lcb');
+    if(j.last.cover){const i=el('img');i.src=j.last.cover;i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onerror=()=>i.remove();row.append(i)}
+    const w=el('div');const t=j.last.link?el('a','',j.last.t):el('b','',j.last.t);if(j.last.link){t.href=j.last.link;t.target='_blank';t.rel='noopener'}
+    w.append(t);if(j.last.a)w.append(el('small','sm',j.last.a));
+    if(j.last.r!=null)w.append(el('small','sm','Twoja ocena: '+j.last.r+'/10'));
+    if(j.last.d)w.append(el('small','sm','dodana '+j.last.d));row.append(w);b.append(row)}
+  else b.append(el('p','sm','Nie znaleziono ostatniej książki na stronie.'))}).catch(()=>{$('lc').textContent='Brak połączenia z Lubimy czytać.'})}
+lcLoad();setInterval(lcLoad,1800000);
 const CC={pilka:'#2ecc71',kraj:'#4d7cff',kultura:'#ffc933',okazje:'#ff5a4d'};
 let items=[],seen=0,off=new Set(),failed=[];
 try{seen=+localStorage.getItem('seen')||0;off=new Set(JSON.parse(localStorage.getItem('off')||'[]'))}catch(e){}

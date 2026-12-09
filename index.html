@@ -185,7 +185,7 @@ td{font-size:12px;padding:4px 0}td:nth-child(n+2){font-size:11px}.up,.dn{font-si
 <section class="p mt"><header><h2>Mecze</h2><a class="pill" style="text-decoration:none" href="https://www.flashscore.pl/" target="_blank" rel="noopener">FLASHSCORE →</a></header><div class="b"><div id="td2">Ładuję…</div></div></section>
 <section class="p"><header><h2>Waluty i akcje</h2><em class="pill" id="mt"></em></header><div class="b" id="mk">Ładuję…</div></section>
 <section class="p ap"><header><h2>Moje apki</h2><div class="tabs"><a class="pill" style="text-decoration:none" href="https://nawyk.vercel.app" target="_blank" rel="noopener">NAWYKI →</a><a class="pill" style="text-decoration:none" href="https://piwko-eight.vercel.app" target="_blank" rel="noopener">PIWKO →</a></div></header><div class="b"><h3 style="margin-top:0">Nawyki</h3><div id="hb">Ładuję…</div><h3>Piwko · ranking</h3><div id="bw">Ładuję…</div></div></section>
-<section class="p"><header><h2>Lubimy czytać</h2><a class="pill" id="lcl" style="text-decoration:none" href="https://lubimyczytac.pl/" target="_blank" rel="noopener">BIBLIOTECZKA →</a></header><div class="b"><div id="lc">Ładuję…</div></div></section>
+<section class="p"><header><h2>Lubimy czytać</h2><a class="pill" id="lcl" style="text-decoration:none" href="https://lubimyczytac.pl/ksiegozbior/tVeNVmCGBvf" target="_blank" rel="noopener">BIBLIOTECZKA →</a></header><div class="b"><div id="lc">Ładuję…</div></div></section>
 </div>
 <div class="row">
 <section class="p w2"><header><h2>Samoloty nad Piotrkowem</h2><em class="pill" id="plc">…</em></header><div class="b"><div class="pl2"><div id="map"></div><div id="pl">Ładuję…</div></div></div></section>
@@ -588,17 +588,13 @@ function magazyn(){fetch('/api/magazyn').then(r=>r.json()).then(j=>{const b=$('m
 magazyn();setInterval(magazyn,120000);
 function lcLoad(){fetch('/api/lubimyczytac').then(r=>r.json()).then(j=>{const b=$('lc');b.textContent='';
   if(!j.ok){b.append(el('p','sm','Brak danych z Lubimy czytać'+(j.err?' ('+j.err+')':'')+'.'));return}
-  if(j.url)$('lcl').href=j.url;
   const big=el('div','kc',String(j.read!=null?j.read:'?'));big.append(el('small','',' przeczytanych'));b.append(big);
-  const bits=[];if(j.lib!=null&&j.lib!==j.read)bits.push('w biblioteczce: '+j.lib);if(j.now)bits.push('teraz czytam: '+j.now);if(j.want)bits.push('chcę przeczytać: '+j.want);if(j.avg!=null)bits.push('średnio w roku: '+j.avg);
-  if(bits.length)b.append(el('p','sm',bits.join(' · ')));
   b.append(el('div','tm','Ostatnia książka'));
   if(j.last){const row=el('div','lcb');
     if(j.last.cover){const i=el('img');i.src=j.last.cover;i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onerror=()=>i.remove();row.append(i)}
     const w=el('div');const t=j.last.link?el('a','',j.last.t):el('b','',j.last.t);if(j.last.link){t.href=j.last.link;t.target='_blank';t.rel='noopener'}
     w.append(t);if(j.last.a)w.append(el('small','sm',j.last.a));
-    if(j.last.r!=null)w.append(el('small','sm','Twoja ocena: '+j.last.r+'/10'));
-    if(j.last.d)w.append(el('small','sm','dodana '+j.last.d));row.append(w);b.append(row)}
+    if(j.last.r!=null)w.append(el('small','sm','Twoja ocena: '+j.last.r+'/10'));row.append(w);b.append(row)}
   else b.append(el('p','sm','Nie znaleziono ostatniej książki na stronie.'))}).catch(()=>{$('lc').textContent='Brak połączenia z Lubimy czytać.'})}
 lcLoad();setInterval(lcLoad,1800000);
 const CC={pilka:'#2ecc71',kraj:'#4d7cff',kultura:'#ffc933',okazje:'#ff5a4d'};

@@ -2,6 +2,7 @@ const H = {
   apps: require('../lib/apps.js'),
   bus: require('../lib/bus.js'),
   calendar: require('../lib/calendar.js'),
+  drogi: require('../lib/drogi.js'),
   imgw: require('../lib/imgw.js'),
   imieniny: require('../lib/imieniny.js'),
   koszulka: require('../lib/koszulka.js'),

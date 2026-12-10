@@ -156,6 +156,7 @@ td{font-size:12px;padding:4px 0}td:nth-child(n+2){font-size:11px}.up,.dn{font-si
 .kc{font:700 26px var(--mono);color:var(--y);line-height:1.1}.kc small{font-size:12px;color:var(--mu)}.bar{height:8px;background:#161d25;border:1px solid var(--bd);margin:6px 0}.bar i{display:block;height:100%;background:var(--g)}
 .mgr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--bd)}.mgr .nm{font-size:13px;min-width:0}.mgr .nm small{display:block;color:var(--mu);font:10px var(--mono)}.mgr .dn{font:700 13px var(--mono);color:var(--g);white-space:nowrap}.mgr.now .dn{color:var(--r)}.mgr.soon .dn{color:var(--y)}
 .lcb{display:flex;gap:8px;align-items:flex-start}.lcb img{width:46px;height:66px;object-fit:cover;border:1px solid var(--bd);flex:none}.lcb a,.lcb b{font-size:13px;color:var(--tx);text-decoration:none;font-weight:700}.lcb a:hover{color:var(--y)}.lcb small{display:block}
+.pl2{height:190px}.drr{padding:5px 0;border-bottom:1px solid var(--bd);font-size:12px}.drr b{font:700 11px var(--mono);margin-right:6px;color:var(--y)}.drr.w b{color:var(--r)}.drr small{display:block;color:var(--mu);font:10px var(--mono);margin-top:2px}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -188,7 +189,7 @@ td{font-size:12px;padding:4px 0}td:nth-child(n+2){font-size:11px}.up,.dn{font-si
 <section class="p"><header><h2>Lubimy czytać</h2><a class="pill" id="lcl" style="text-decoration:none" href="https://lubimyczytac.pl/ksiegozbior/tVeNVmCGBvf" target="_blank" rel="noopener">BIBLIOTECZKA →</a></header><div class="b"><div id="lc">Ładuję…</div></div></section>
 </div>
 <div class="row">
-<section class="p w2"><header><h2>Samoloty nad Piotrkowem</h2><em class="pill" id="plc">…</em></header><div class="b"><div class="pl2"><div id="map"></div><div id="pl">Ładuję…</div></div></div></section>
+<section class="p w2"><header><h2>Samoloty i drogi</h2><em class="pill" id="plc">…</em></header><div class="b"><div class="pl2"><div id="map"></div><div id="pl">Ładuję…</div></div><h3>Utrudnienia na drogach · 55 km</h3><div id="dr">Ładuję…</div><p class="sm"><a href="https://drogi.gddkia.gov.pl/informacje-drogowe/lista-utrudnien" target="_blank" rel="noopener" style="color:var(--y)">GDDKiA →</a> · <a href="https://www.gov.pl/web/kas/e-toll-komunikaty" target="_blank" rel="noopener" style="color:var(--y)">komunikaty e-TOLL →</a></p></div></section>
 <section class="p w2"><header><h2>YouTube · nowości</h2></header><div class="b"><div class="yt" id="yt">Ładuję…</div></div></section>
 <section class="p jr"><header><h2>Koszulka</h2><a class="pill" style="text-decoration:none" href="https://koszulki-kolekcja.vercel.app/" target="_blank" rel="noopener">KATALOG →</a></header><div class="b"><div id="js">Ładuję…</div></div></section>
 <section class="p ap"><header><h2>Siłownia + Jedzenie</h2><a class="pill" style="text-decoration:none" href="https://silownia-v1.vercel.app" target="_blank" rel="noopener">OTWÓRZ →</a></header><div class="b"><h3 style="margin-top:0">Siłownia</h3><div id="gm">Ładuję…</div><h3>Kalorie dziś</h3><div id="gy">Ładuję…</div></div></section>
@@ -597,6 +598,13 @@ function lcLoad(){fetch('/api/lubimyczytac').then(r=>r.json()).then(j=>{const b=
     if(j.last.r!=null)w.append(el('small','sm','Twoja ocena: '+j.last.r+'/10'));row.append(w);b.append(row)}
   else b.append(el('p','sm','Nie znaleziono ostatniej książki na stronie.'))}).catch(()=>{$('lc').textContent='Brak połączenia z Lubimy czytać.'})}
 lcLoad();setInterval(lcLoad,1800000);
+function drogi(){fetch('/api/drogi').then(r=>r.json()).then(j=>{const b=$('dr');b.textContent='';
+  if(!j.ok){b.append(el('p','sm','Brak danych GDDKiA'+(j.err?' ('+j.err+')':'')+'.'));return}
+  if(!j.items.length){b.append(el('p','sm','Brak utrudnień GDDKiA w promieniu '+j.radius+' km.'));return}
+  j.items.forEach(x=>{const r=el('div','drr'+(x.ty==='W'||x.ty==='K'?' w':'')),t=el('div');t.append(el('b','',x.r||'droga'),x.s?x.s+' — '+x.w:x.w);r.append(t);
+    const d=[x.d+' km od Piotrkowa'].concat(x.f);if(x.o)d.push('objazd: '+x.o);if(x.to)d.push('do '+x.to.split('-').reverse().join('.'));
+    r.append(el('small','',d.join(' · ')));b.append(r)})}).catch(()=>{$('dr').textContent='Brak połączenia z GDDKiA.'})}
+drogi();setInterval(drogi,300000);
 const CC={pilka:'#2ecc71',kraj:'#4d7cff',kultura:'#ffc933',okazje:'#ff5a4d'};
 let items=[],seen=0,off=new Set(),failed=[];
 try{seen=+localStorage.getItem('seen')||0;off=new Set(JSON.parse(localStorage.getItem('off')||'[]'))}catch(e){}

@@ -157,6 +157,7 @@ td{font-size:12px;padding:4px 0}td:nth-child(n+2){font-size:11px}.up,.dn{font-si
 .mgr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--bd)}.mgr .nm{font-size:13px;min-width:0}.mgr .nm small{display:block;color:var(--mu);font:10px var(--mono)}.mgr .dn{font:700 13px var(--mono);color:var(--g);white-space:nowrap}.mgr.now .dn{color:var(--r)}.mgr.soon .dn{color:var(--y)}
 .lcb{display:flex;gap:8px;align-items:flex-start}.lcb img{width:46px;height:66px;object-fit:cover;border:1px solid var(--bd);flex:none}.lcb a,.lcb b{font-size:13px;color:var(--tx);text-decoration:none;font-weight:700}.lcb a:hover{color:var(--y)}.lcb small{display:block}
 .pl2{height:190px}.krr{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--bd);font-size:13px}.krr .ar{font:700 15px var(--mono);width:16px;color:var(--mu)}.krr .nm{flex:1}.krr .tm2{font:12px var(--mono);color:var(--mu)}.krr .dl{font:700 12px var(--mono);min-width:34px;text-align:right;padding:1px 6px;border:1px solid var(--bd)}.krr.g .dl{color:var(--g);border-color:#1f5a3a}.krr.y .dl{color:var(--y);border-color:#6b5a1f}.krr.r .dl{color:var(--r);border-color:#7a2d27}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}@media(max-width:799px){.wg{grid-template-columns:1fr}}.pyl .pr{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;border-bottom:1px solid var(--bd)}.pyl .pr span:last-child{font:11px var(--mono)}.cg{color:var(--g)}.cy{color:var(--y)}.co{color:#ff8a30}.cr{color:var(--r)}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -171,11 +172,10 @@ td{font-size:12px;padding:4px 0}td:nth-child(n+2){font-size:11px}.up,.dn{font-si
 <div class="col R">
 <div class="row">
 <section class="p dz"><header><h2>Dzień</h2></header><div class="b"><h3 style="margin-top:0">Imieniny</h3><div id="im">…</div><h3>Odliczanie</h3><div class="cdg" id="cd"></div><h3>Przeżyłem</h3><div id="ol"></div><h3>Maksyma</h3><div class="mx" id="mx"></div><h3>Werset</h3><div id="dailyVersesWrapper">Ładuję…</div><h3>Jan Paweł II</h3><div id="jp"></div></div></section>
-<section class="p"><header><h2>Pogoda</h2><nav class="tabs"><button class="on" data-t="w1">Teraz</button><button data-t="w2">Radar</button><button data-t="w4">Kamera</button></nav></header>
-<div class="b tp on" id="w1"><div id="wx">Ładuję…</div></div>
+<section class="p w2"><header><h2>Pogoda</h2><nav class="tabs"><button class="on" data-t="w1">Teraz</button><button data-t="w2">Radar</button><button data-t="w4">Kamera</button></nav></header>
+<div class="b tp on" id="w1"><div class="wg"><div id="wx">Ładuję…</div><div><div id="al"></div><div class="sun" id="sun"></div><div id="aq"></div><div id="pyl"></div></div></div></div>
 <div class="b tp fr" id="w2"><iframe title="Radar Windy" loading="lazy" src="https://embed.windy.com/embed2.html?lat=51.405&lon=19.703&detailLat=51.405&detailLon=19.703&zoom=7&level=surface&overlay=radar&product=radar&menu=&message=&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1"></iframe></div>
 <div class="b tp lnk" id="w4"><video id="cam" muted autoplay playsinline controls style="width:100%;display:none"></video><span class="sm" id="cm">TOYA</span><a href="https://go.toya.net.pl/25-kamery" target="_blank" rel="noopener">TOYA · kamery miejskie →</a></div></section>
-<section class="p"><header><h2>Bieg dnia</h2></header><div class="b"><div class="sun" id="sun"></div><div id="aq"></div><div id="al"></div></div></section>
 <section class="p"><header><h2>Kalendarz</h2></header><div class="b"><div id="cal">Ładuję…</div></div></section>
 <section class="p"><header><h2>Dziś w historii</h2></header><div class="b hs"><div id="hs">Ładuję…</div></div></section>
 <section class="p"><header><h2>Magazyn</h2><a class="pill" style="text-decoration:none" href="https://magazyn-gilt.vercel.app" target="_blank" rel="noopener">OTWÓRZ →</a></header><div class="b"><div id="mg">Ładuję…</div></div></section>
@@ -244,10 +244,15 @@ fetch('https://api.open-meteo.com/v1/forecast?latitude=51.405&longitude=19.703&c
     if(d.weather_code[i]>=95)A.push(n+': możliwa burza')}
   CALC=A;renderAl();
 }).catch(()=>$('wx').textContent='Brak danych pogodowych');
-fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=51.405&longitude=19.703&current=european_aqi,pm2_5,pm10&timezone=Europe%2FWarsaw')
+fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=51.405&longitude=19.703&current=european_aqi,pm2_5,pm10,birch_pollen,alder_pollen,grass_pollen,mugwort_pollen,ragweed_pollen&timezone=Europe%2FWarsaw')
 .then(r=>r.json()).then(j=>{const c=j.current,a=c.european_aqi,L=['Bardzo dobra','Dobra','Umiarkowana','Zła','Bardzo zła','Skrajnie zła'];
   const i=a<20?0:a<40?1:a<60?2:a<80?3:a<100?4:5;
   $('aq').innerHTML='<h3>Powietrze: '+L[i]+' ('+Math.round(a)+')</h3><div class="aqi">'+['#1a9e55','#8bc34a','#ffc933','#ff8a30','#e63b2e','#7b1fa2'].map(x=>'<i style="background:'+x+'"></i>').join('')+'<u style="left:calc('+Math.min(100,a/120*100)+'% - 2px)"></u></div><div class="sm">PM2.5: '+Math.round(c.pm2_5)+' · PM10: '+Math.round(c.pm10)+' µg/m³</div>';
+  const PO=[['birch_pollen','Brzoza'],['alder_pollen','Olcha'],['grass_pollen','Trawy'],['mugwort_pollen','Bylica'],['ragweed_pollen','Ambrozja']],lv=v=>v<1?['brak','g']:v<10?['niskie','g']:v<50?['umiarkowane','y']:v<200?['wysokie','o']:['bardzo wysokie','r'];
+  const py=$('pyl');py.className='pyl';py.textContent='';py.append(el('h3','','Stężenie pyłków'));
+  const any=PO.filter(([k])=>c[k]!=null&&c[k]>=1);
+  if(!any.length)py.append(el('p','sm','Poza sezonem pylenia: brak pyłków w powietrzu.'));
+  else PO.forEach(([k,n])=>{if(c[k]==null)return;const l=lv(c[k]),r=el('div','pr');r.append(el('span','',n),el('span','c'+l[1],l[0]+' · '+Math.round(c[k])+' ziaren/m³'));py.append(r)});
 }).catch(()=>$('aq').textContent='Brak danych o powietrzu');
 fetch('/api/calendar').then(r=>r.json()).then(j=>{
   const b=$('cal');b.textContent='';
